@@ -1,0 +1,294 @@
+/* font-family: "Roboto", sans-serif;
+font-family: "Roboto Slab", serif; */ 
+
+/* NORMALIZACIÓN: */
+*{
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box; /* Esto mantien el ancho y alto a pesar del padding y borde */
+    font-family: "Roboto", sans-serif;
+    list-style: none; /* Quita los puntos de decoración de las listas */
+    text-decoration: none; /* Quita el subbrayado de los enlaces */
+    color: white;
+}
+
+body{
+    background-color: black; /* TODO (to do se usa como tarea pendiente): borrar cuando tengamos el fondo final*/
+    
+}
+
+header{
+    position: fixed; /* Esto hace que se quede fijo en la parte superior */
+    right: 0;
+    top: 0;
+    z-index: 100; /* Esto hace que el header se muestre por encima de los demas*/
+    width: 100%;
+    display: flex; /*Esto hará que los elementos se pongan en línea */
+    align-items: center; /*Centra verticalmente */
+    justify-content: space-between; /* Hace que los elementos se separen */
+    padding: 30px 10%;
+    background-color: transparent;
+}
+
+.logo{
+    font-size:30px;
+    font-weight: 700; /* es el grosor de la tipografia */
+    font-family: "Roboto Slab", serif;
+}
+
+.navlist{
+    display: flex; /* para que los elem. de la ul se pongan en linea */
+}
+
+.navlist a{
+    margin-left: 60px; /* para separar las palabras*/
+    font-size: 17px;
+    font-weight: 400;
+    border-bottom: 2px solid transparent; /* es un subrayado transparente*/
+    transition: all .5s ease; /* para animar todas las características del .navlist a*/
+}
+
+.navlist a:hover{
+    border-bottom: 2px solid white; /* para que transicione a blanco*/
+}
+
+#menu-icon{
+    display: none;  /*lo pongo en none para que solo se vea cuando la página esté colapsada de forma hotizontal*/
+}
+
+#menu-icon{
+    font-size: 30px;
+    z-index: 101; /*para que esté sobre el header*/
+    cursor: pointer; /*para que aparezca la manito al pasar el mouse*/
+}
+
+#menu-toggle{
+    display: none; /*nunca quiero que se vea el checkbox*/
+}
+
+.menu-icon-action{
+    display: none; /* para que no se le pueda hacer click*/
+}
+
+.hero{
+    height: 100%;
+    width: 100%;
+    min-height: 100vh;
+    background: linear-gradient(245.59deg, #8071b4 0%, #37314e 25%, #171420 75%); /* fondo de color gradiente*/
+    position: relative; /*para que sea relativo al contenedor (nos permite usar top, bottom, left y right)*/
+    display: grid; /* para que se divida en dos columnas*/
+    grid-template-columns: 1fr 1fr; /* las dos columnas*/
+    align-items: center; /*para alinear verticalmente el hero */
+    gap: 2rem; /* espacio de calles */
+}
+
+section{
+    padding: 0 15%;
+}
+
+.hero-text h1{
+    font-family: "Roboto Slab", serif;
+    font-size: 50px;
+    line-height: 1.5;
+    margin: 0 0 20px;
+}
+
+.hero-text h4{
+    font-size:30px;
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.hero-text h5{
+    font-size: 18px;
+    font-weight: 300;
+    margin-bottom: 15px;
+}
+.hero-text p{
+    font-family: "Roboto Slab", serif;
+    font-size: 90%;
+    margin-bottom: 40px;
+    line-height: 1.9;
+}
+.hero-img img{
+    width: 500px;
+    margin: 10% 0 0 10%;
+    height: auto;
+    transition: all 5s linear;
+}
+.hero-img{
+    justify-self: center;
+}
+.hero-img img:hover{
+    width: 550px;
+    opacity: 0.6;
+}
+
+.hero-text a{
+    display: inline-block; /* permite que le pueda dar ancho y alto a los a*/
+    background-color: #402a55;
+    border: 1px solid transparent;
+    padding: 15px 30px;
+    line-height: 1.5;
+    font-size: 16px;
+    font-weight: 500;
+    border-radius: 30px;
+    text-transform: uppercase;
+    transition: all .5s ease;
+}
+
+.hero-text a:hover{
+    background-color: transparent;
+    border: 1px solid rgb(155, 155, 155);
+    transform: translateX(8px);
+}
+
+.hero-text a.videos{
+    background-color: transparent;
+    border: 1px solid rgb(155, 155, 155);
+    margin-left: 20px;
+}
+
+.hero-text a.videos i{
+    /* vertical-align: middle; */
+    margin-right: 5px;
+}
+
+.icons{
+    position: absolute;
+    top: 50vh;
+    padding: 0 8%;
+    transform: translateY(-50%);
+}
+
+.icons i{
+    display: block;
+    margin: 30px 0;
+    font-size: 30px;
+    transition: all .5s ease;
+}
+
+.icons i:hover{
+    color: #867ab1;
+    transform: translateY(-10px);
+}
+
+.scroll-down{
+    position: absolute;
+    bottom: 6%;
+    right: 3%;
+}
+
+.scroll-down i{
+    display: block;
+    padding: 13px;
+    font-size: 25px;
+    background-color: #231946;
+    border-radius: 30px;
+    transition: all .5s ease;
+}
+
+.scroll-down i:hover{
+    transform: translateY(-10px);
+}
+
+@media (max-width:1440px){
+    section {
+        padding: 0 10%;
+        transition: .2s;
+    }
+
+    .hero-text{
+        padding-top: 0;
+    }
+    .hero-img{
+        text-align: center;
+    }
+    .hero-img img{
+        width: 80%;
+        margin: 10% 0 0 10%;
+    }
+
+    .icons{
+        display: none;
+    }
+
+    .hero-text p{
+        font-size: 80%;
+    }
+
+    .scroll-down{
+        display: none;
+    }
+}
+
+@media (max-width: 992px){
+   
+}
+
+@media (max-width: 768px){
+   .menu-icon-action{
+    display: block;
+   }
+   #menu-icon{
+    display: block;
+   }
+
+   .hero-text{
+    text-align: center;
+    padding-top: 100px;
+   }
+
+   .hero-img img{
+        margin: 10px 0 0 0;
+        width: 90%;
+   }
+
+   .hero{
+    height: 100%;
+    gap: 1rem;
+    grid-template-columns: 1fr;
+   }
+
+   .logo{
+    font-size: 20px;
+   }
+
+   .navlist{
+        position: absolute;
+        top: 100%;
+        right: -100%;
+        width: 200px;
+        height: 180px;
+        background-color: #1e1731fd;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 30px 20px;
+        transition: all .5s ease-in;
+   }
+
+   .navlist a{
+        display: block;
+        margin: 5px 0;
+   }
+
+   #menu-toggle:checked + label.menu-icon-action + ul{
+        right: 0;
+   }
+
+   .hero-text h1{
+    font-size: 40px;
+   }
+
+   .hero-text h4{
+    font-size: 20px;
+   }
+
+   .hero-text h5{
+    font-size: 15px;
+   }
+
+
+
+}
