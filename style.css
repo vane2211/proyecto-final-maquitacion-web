@@ -60,6 +60,7 @@ header{
     font-size: 30px;
     z-index: 101; /*para que esté sobre el header*/
     cursor: pointer; /*para que aparezca la manito al pasar el mouse*/
+    display: none;
 }
 
 #menu-toggle{
@@ -273,20 +274,20 @@ section{
         margin: 5px 0;
    }
 
-   #menu-toggle:checked + label.menu-icon-action + ul{
+   .navlist.open{
         right: 0;
    }
 
    .hero-text h1{
-    font-size: 40px;
+        font-size: 40px;
    }
 
    .hero-text h4{
-    font-size: 20px;
+        font-size: 20px;
    }
 
    .hero-text h5{
-    font-size: 15px;
+        font-size: 15px;
    }
 
 
